@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body data-theme="dark">
+  <div class="header">
+    <div class="header-content">
+      <h1>Steam Converter</h1>
+      <p class="subtitle">Flat UI edition</p>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="themeBtn" title="Переключить тему">🌙</button>
+      <button class="icon-btn" id="settingsBtn" title="Настройки">⚙️</button>
+    </div>
+  </div>
+
+  <div class="content">
+    <div id="converterView" class="view active">
+      <div class="section">
+        <div class="currency-card">
+          <div class="currency-label">Текущая валюта Steam</div>
+          <div class="currency-value" id="currentCurrency">USD</div>
+        </div>
+      </div>
+
+      <div class="section">
+        <label for="targetCurrency">Преобразовать в валюту</label>
+        <select id="targetCurrency" class="currency-select">
+          <option value="">Выберите валюту</option>
+        </select>
+      </div>
+
+      <div class="section section-grid">
+        <div>
+          <label for="previewAmount">Сумма для предпросмотра</label>
+          <input id="previewAmount" type="number" min="0" step="0.01" value="100" />
+        </div>
+        <button class="btn btn-secondary btn-inline" id="refreshRateBtn">Обновить курс</button>
+      </div>
+
+      <div class="section">
+        <label>Курс обмена</label>
+        <div class="exchange-rate-box">
+          <div id="exchangeRateInfo" class="exchange-info">Выберите валюту для просмотра курса</div>
+          <div id="rateMeta" class="rate-meta"></div>
+        </div>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-primary" id="applyButton">Применить</button>
+        <button class="btn btn-secondary" id="resetButton">Отключить</button>
+      </div>
+
+      <div class="status" id="status"></div>
+    </div>
+
+    <div id="settingsView" class="view">
+      <div class="section">
+        <h2 class="settings-title">Основные настройки</h2>
+        <div class="settings-group">
+          <div class="toggle">
+            <span class="toggle-label">Уведомления</span>
+            <div class="toggle-switch active" id="notificationsToggle"></div>
+          </div>
+          <div class="toggle">
+            <span class="toggle-label">Запоминать выбранную валюту</span>
+            <div class="toggle-switch active" id="saveCurrencyToggle"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="settings-title">Формат цены</h2>
+        <div class="settings-group">
+          <div class="setting-item">
+            <label for="decimalPlaces">Знаков после запятой:</label>
+            <select id="decimalPlaces" class="small-select">
+              <option value="2">2 знака (10.50)</option>
+              <option value="0">0 знаков (10)</option>
+              <option value="3">3 знака (10.505)</option>
+            </select>
+          </div>
+          <div class="setting-item">
+            <label for="thousandsSeparator">Разделитель тысяч:</label>
+            <select id="thousandsSeparator" class="small-select">
+              <option value="comma">Запятая (1,000)</option>
+              <option value="dot">Точка (1.000)</option>
+              <option value="space">Пробел (1 000)</option>
+              <option value="none">Без разделителя</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2 class="settings-title">Оформление</h2>
+        <div class="settings-group">
+          <div class="toggle">
+            <span class="toggle-label">Темная тема</span>
+            <div class="toggle-switch active" id="darkThemeToggle"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="info-box">
+          <strong>Информация</strong><br>
+          Версия: 3.1<br>
+          40+ валют<br>
+          Улучшенная стабильность
+        </div>
+      </div>
+
+      <button class="btn btn-secondary back-btn" id="backBtn">← Назад</button>
+    </div>
+  </div>
+
+  <script src="utils.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

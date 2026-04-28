@@ -1,0 +1,23 @@
+/* Стили для конвертированных цен */
+.converted-price {
+  background: rgba(102, 192, 244, 0.1);
+  border-radius: 2px;
+  padding: 1px 3px;
+  transition: background 0.3s ease;
+}
+
+.converted-price:hover {
+  background: rgba(102, 192, 244, 0.2);
+}
+
+/* Стиль для конвертированного баланса */
+.converted-balance {
+  color: #66c0f4;
+  font-weight: bold;
+}
+
+/* Скрытие оригинальных цен при конвертации */
+.original-price-hidden {
+  opacity: 0.5;
+  text-decoration: line-through;
+}

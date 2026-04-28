@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Steam Currency Converter",
+  "version": "3.0",
+  "description": "Конвертирует все цены на Steam в выбранную валюту. Лайв-конвертация, 40+ валют, темная/светлая тема",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.exchangerate-api.com/*",
+    "https://store.steampowered.com/*",
+    "https://steamcommunity.com/*"
+  ],
+  "icons": {
+    "16": "icon.svg",
+    "32": "icon.svg",
+    "48": "icon.svg",
+    "128": "icon.svg"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icon.svg",
+      "32": "icon.svg",
+      "48": "icon.svg",
+      "128": "icon.svg"
+    },
+    "default_title": "Steam Currency Converter"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://store.steampowered.com/*",
+        "https://steamcommunity.com/*"
+      ],
+      "js": ["utils.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_end"
+    }
+  ]
+}
